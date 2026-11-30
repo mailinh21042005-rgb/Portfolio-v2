@@ -9,7 +9,7 @@ export default function ProjectCard({ project, onOpen }) {
         {project.title}
       </h3>
       <p className="mt-3 flex-1 text-sm leading-7 text-slate-600 dark:text-slate-300">
-        {project.description}
+        {project.description ?? 'Nhấn để xem mô tả chi tiết dự án.'}
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         {(project.tags ?? []).map((tag) => (

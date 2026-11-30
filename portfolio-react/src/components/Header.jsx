@@ -4,6 +4,7 @@ import { ThemeToggle } from './ThemeToggle.jsx';
 export default function Header() {
   const links = [
     { label: 'Giới thiệu', href: '#about' },
+    { label: 'Kỹ năng', href: '#skills' },
     { label: 'Dự án', href: '#projects' },
     { label: 'Liên hệ', href: '#contact' },
   ];

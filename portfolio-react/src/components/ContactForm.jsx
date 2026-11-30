@@ -3,6 +3,8 @@ import { useState } from 'react';
 export default function ContactForm() {
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -14,12 +16,13 @@ export default function ContactForm() {
 
     setForm((old) => ({ ...old, [name]: value }));
     setSent(false);
+    setSubmitError('');
 
     // Xóa lỗi của trường đang được chỉnh sửa
     setErrors((old) => ({ ...old, [name]: '' }));
   }
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault();
 
     const next = {};
@@ -40,11 +43,43 @@ export default function ContactForm() {
 
     setErrors(next);
 
-    if (Object.keys(next).length === 0) {
+    if (Object.keys(next).length > 0) {
+      setSent(false);
+      return;
+    }
+
+    setSubmitting(true);
+    setSubmitError('');
+
+    try {
+      const response = await fetch('https://formspree.io/f/xyewqdog', {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(form),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.errors?.map((error) => error.message).join(', ')
+            || 'Không thể gửi tin nhắn.',
+        );
+      }
+
       setSent(true);
       setForm({ name: '', email: '', message: '' });
-    } else {
-      setSent(false);
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : 'Không thể gửi tin nhắn. Vui lòng thử lại.',
+      );
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -188,10 +223,11 @@ export default function ContactForm() {
 
       <button
         type="submit"
+        disabled={submitting}
         className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-500 px-5 py-3 font-bold text-white shadow-md shadow-sky-500/20 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-sky-500/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 active:translate-y-0 sm:w-auto"
       >
-        <span>Gửi tin nhắn</span>
-        <span aria-hidden="true">↗</span>
+        <span>{submitting ? 'Đang gửi...' : 'Gửi tin nhắn'}</span>
+        {!submitting && <span aria-hidden="true">↗</span>}
       </button>
 
       {sent && (
@@ -199,7 +235,16 @@ export default function ContactForm() {
           role="status"
           className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
         >
-          ✓ Đã kiểm tra thông tin thành công. Cảm ơn bạn đã gửi lời nhắn!
+          ✓ Gửi tin nhắn thành công. Cảm ơn bạn đã liên hệ!
+        </p>
+      )}
+
+      {submitError && (
+        <p
+          role="alert"
+          className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-300"
+        >
+          {submitError}
         </p>
       )}
     </form>

@@ -8,6 +8,7 @@ import TagFilter from './components/TagFilter.jsx';
 import ContactForm from './components/ContactForm.jsx';
 import { Clock } from './Clock.jsx';
 import { GitHubRepos } from './components/GithubRepos.jsx';
+import Skills from './components/Skills.jsx';
 import './index.css';
 
 export default function App() {
@@ -89,7 +90,7 @@ export default function App() {
             </div>
           )}
         </section>
-
+        <Skills />
         <section
           id="projects"
           className="scroll-mt-28 py-10 sm:py-14"

@@ -1,6 +1,5 @@
-
+import SkyBackground from './components/SkyBackground.jsx';
 import { useMemo, useState } from 'react';
-
 import { projects } from './data/projects.js';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
@@ -9,7 +8,6 @@ import TagFilter from './components/TagFilter.jsx';
 import ContactForm from './components/ContactForm.jsx';
 import { Clock } from './Clock.jsx';
 import { GitHubRepos } from './components/GithubRepos.jsx';
-
 import './index.css';
 
 export default function App() {
@@ -49,7 +47,9 @@ export default function App() {
   }, [activeTag, normalizedQuery]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-sky-100 to-sky-300 text-slate-700 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800 dark:text-slate-100">
+    <div className="relative min-h-screen bg-gradient-to-br from-slate-100 via-sky-100 to-sky-300 text-slate-700 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800 dark:text-slate-100">
+      <SkyBackground />
+      <div className="relative z-10">
       <Header />
 
       <main className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -196,6 +196,7 @@ export default function App() {
           © {new Date().getFullYear()} Nguyễn Thị Mai Linh
         </p>
       </footer>
+    </div>
     </div>
   );
 }

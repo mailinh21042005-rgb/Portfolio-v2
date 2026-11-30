@@ -1,16 +1,48 @@
-# React + Vite
+# Portfolio React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Website portfolio cá nhân được xây dựng bằng React, Vite và Tailwind CSS.
 
-Currently, two official plugins are available:
+## Tính năng
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Giao diện responsive
+- Chế độ sáng/tối
+- Điều hướng section và thanh navigation cố định
+- Đồng hồ thời gian thực
+- Kỹ năng chuyên môn, kỹ năng mềm và ngoại ngữ
+- Tìm kiếm và lọc dự án
+- Modal mô tả dự án bằng HTML `<dialog>`
+- Hiển thị repository GitHub
+- Form liên hệ qua Formspree
+- Hỗ trợ bàn phím, focus-visible và reduced motion
 
-## React Compiler
+## Công nghệ
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- Vite 8
+- Tailwind CSS 4
+- Formspree
+- GitHub REST API
 
-## Expanding the Oxlint configuration
+## Chạy dự án
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm install
+npm run dev
+```
+
+## Kiểm tra
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+## Chỉnh sửa nội dung
+
+- `src/App.jsx`: bố cục trang và GitHub username
+- `src/components/Header.jsx`: các mục thanh điều hướng
+- `src/components/Hero.jsx`: giới thiệu và avatar
+- `src/components/Skills.jsx`: kỹ năng
+- `src/data/projects.js`: danh sách dự án
+- `src/components/ContactForm.jsx`: form liên hệ

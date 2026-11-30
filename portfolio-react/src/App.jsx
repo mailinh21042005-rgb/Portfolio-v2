@@ -55,18 +55,36 @@ export default function App() {
       <main className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
         <Hero />
 
-        <section className="my-6 rounded-2xl border border-white/70 bg-white/60 p-4 shadow-sm backdrop-blur-md dark:border-slate-700 dark:bg-slate-800/60">
-          <button
-            type="button"
-            onClick={() => setShowClock((prev) => !prev)}
-            aria-expanded={showClock}
-            className="rounded-full bg-sky-500 px-4 py-2 font-semibold text-white transition hover:bg-sky-600"
-          >
-            {showClock ? 'Ẩn đồng hồ −' : 'Hiện đồng hồ +'}
-          </button>
+        <section className="relative my-6 overflow-hidden rounded-3xl border border-white/70 bg-white/60 p-5 shadow-md backdrop-blur-md transition-all dark:border-slate-700/70 dark:bg-slate-900/60">
+          {/* Ánh sáng nền nhẹ */}
+          <div className="pointer-events-none absolute -top-14 left-1/4 h-36 w-36 rounded-full bg-sky-400/20 blur-3xl dark:bg-sky-500/15" />
+          <div className="pointer-events-none absolute -bottom-14 right-1/4 h-36 w-36 rounded-full bg-indigo-400/20 blur-3xl dark:bg-indigo-500/15" />
+
+          {/* Thanh tiêu đề + Nút Ẩn/Hiện */}
+          <div className="relative z-10 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-sky-500" />
+              </span>
+              <span>Live Clock</span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowClock((prev) => !prev)}
+              aria-expanded={showClock}
+              className="flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1.5 text-sm font-semibold text-sky-700 transition hover:bg-sky-500/20 active:scale-95 dark:border-sky-400/30 dark:text-sky-300 dark:hover:bg-sky-500/20"
+            >
+              <span>{showClock ? 'Ẩn đồng hồ' : 'Hiện đồng hồ'}</span>
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-sky-500/20 text-xs">
+                {showClock ? '−' : '+'}
+              </span>
+            </button>
+          </div>
 
           {showClock && (
-            <div className="mt-4">
+            <div className="relative z-10 mt-2">
               <Clock />
             </div>
           )}

@@ -48,7 +48,7 @@ export default function App() {
   }, [activeTag, normalizedQuery]);
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-slate-100 via-sky-100 to-sky-300 text-slate-700 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800 dark:text-slate-100">
+    <div className="relative min-h-screen overflow-x-hidden font-sans bg-gradient-to-br from-slate-100 via-sky-100 to-sky-300 text-slate-700 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800 dark:text-slate-100">
       <SkyBackground />
       <div className="relative z-10">
       <Header />

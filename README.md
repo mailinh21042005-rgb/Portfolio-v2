@@ -1,4 +1,4 @@
-# Portfolio
+# Portfolio-v2
 
 Portfolio cá nhân của Nguyễn Thị Mai Linh, xây dựng bằng React, Vite và Tailwind CSS.
 
@@ -10,30 +10,18 @@ Portfolio cá nhân của Nguyễn Thị Mai Linh, xây dựng bằng React, Vit
 - Đồng hồ thời gian thực, có thể ẩn/hiện
 - Section kỹ năng chuyên môn, kỹ năng mềm và ngoại ngữ
 - Tìm kiếm, lọc và xem danh sách dự án
-- Popup mô tả dự án với badge công nghệ, điểm chính và khóa cuộn trang
+- Popup mô tả dự án
 - Hiển thị repository công khai từ GitHub
-- Form liên hệ gửi được dữ liệu
+- Có thể thực hiện gửi form liên hệ
+- Hỗ trợ điều hướng bàn phím và focus-visible
 
 ## Công nghệ
 
 - React 19
 - Vite 8
 - Tailwind CSS 4
-
-## Cấu trúc
-
-```text
-portfolio-react/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── data/
-│   ├── hooks/
-│   ├── lib/
-│   ├── App.jsx
-│   ├── Clock.jsx
-│   └── main.jsx
-└── package.json
+- GitHub REST API
+- Formspree
 ```
 
 ## Chạy dự án
@@ -51,7 +39,4 @@ Sau khi chạy, mở đường dẫn được Vite hiển thị trong terminal.
 ## Các lệnh khác
 
 ```bash
-npm run build
-npm run preview
-npm run lint
-
+npm run buildz
